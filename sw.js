@@ -1,5 +1,5 @@
 // EDOS Transporte Executivo — offline support. Bump VERSION on every release.
-const VERSION = "edos-v1";
+const VERSION = "edos-v2-agenda";
 const CORE = [
   "./", "index.html", "agenda.html", "manifest.webmanifest",
   "icons/icon-192-e1.png", "icons/icon-512-e1.png", "icons/apple-touch-icon-e1.png", "icons/logo-e1.png", "icons/logo-e1-branco.png",

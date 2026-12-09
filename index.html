@@ -1558,13 +1558,13 @@ window.__test.carregarExemplos=carregarExemplos;
   const chave=CH.map(k=>k+"="+(q.get(k)||"")).join("&");if(!/=[^&]/.test(chave)||lsGet("linkAplicado")===chave) return;lsSet("linkAplicado",chave);
   const p=perfil(),cs=carros();let mud=0;
   for(const k of CH){let v=(q.get(k)||"").trim();if(!v) continue;mud++;
-    if(k==="email"){if(/^[^@\s]+@[^@\s]+\.[^@\s]+([,;\s]+[^@\s]+@[^@\s]+\.[^@\s]+)*$/.test(v))p.email=v}else if(k==="nome")p.nome=v.toUpperCase();else if(k==="agenda"){if(/^https:\/\//.test(v))p.agenda=v}
+    if(k==="email"){if(/^[^@\s]+@[^@\s]+\.[^@\s]+([,;\s]+[^@\s]+@[^@\s]+\.[^@\s]+)*$/.test(v))p.email=v}else if(k==="nome")p.nome=v.toUpperCase();else if(k==="agenda"){p.agenda=v}
     else if(/^w\d$/.test(k)){const as=apoios().map(({nome,tel})=>({nome,tel}));as[+k[1]-2].tel=v;p.apoio=as}
     else{const i=+k.slice(-1)-1;if(k.startsWith("carro"))cs[i].nome=v;else cs[i].placa=v.toUpperCase()}}
   if(mud){p.carros=cs;delete p.demo;salvarPerfil(p);setTimeout(()=>toast(p.nome?`Olá, ${p.nome.split(" ")[0][0]+p.nome.split(" ")[0].slice(1).toLowerCase()}! Dados salvos.`:"Dados salvos neste celular"),600)}
 }catch(e){}})();
 /* ===================== AGENDA (página de agendamento do Google) ===================== */
-const linkAgenda=()=>{const u=String(perfil().agenda||"").trim();return /^https:\/\/\S+\.\S+/.test(u)?u:""};
+const linkAgenda=()=>{let u=String(perfil().agenda||"").trim();const m=u.match(/(https?:\/\/)?(calendar\.app\.google|calendar\.google\.com)\/\S+/i);if(m)u=m[0];if(u&&!/^https?:\/\//i.test(u))u="https://"+u;u=u.replace(/^http:/i,"https:");return /^https:\/\/\S+\.\S+/.test(u)?u:""};
 function renderAgenda(){const u=linkAgenda();$("agOk").hidden=!u;$("agVazio").hidden=!!u}
 $("agShare").onclick=async()=>{const u=linkAgenda();if(!u)return;const p=perfil(),nome=p.nome?p.nome.split(" ")[0][0]+p.nome.split(" ")[0].slice(1).toLowerCase():"Everaldo";
   const txt=`Olá! Para agendar uma corrida comigo (${nome}), escolha o dia e o horário aqui:`;
